@@ -53,16 +53,11 @@ async function obtener(req, res) {
 }
 
 async function crear(req, res) {
-  const { huesped_id, usuario_id, fecha_entrada, fecha_salida } = req.body;
-  const ids = [...new Set(req.body.habitaciones)]; // quita habitaciones repetidas
+  const { huesped_id, fecha_entrada, fecha_salida } = req.body;
+  const usuario_id = req.usuario.id;
 
   const [huesped] = await pool.query('SELECT id FROM huespedes WHERE id = ?', [huesped_id]);
   if (huesped.length === 0) throw new ErrorApp(404, 'NO_ENCONTRADO', 'Huésped no encontrado');
-
-  const [usuario] = await pool.query(
-    'SELECT id FROM usuarios WHERE id = ? AND activo = 1', [usuario_id]);
-  if (usuario.length === 0) throw new ErrorApp(404, 'NO_ENCONTRADO', 'Usuario no encontrado');
-
  
   const conn = await pool.getConnection();
   try {

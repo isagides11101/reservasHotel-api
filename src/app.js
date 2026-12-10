@@ -16,6 +16,10 @@ app.get('/api/salud', async (req, res) => {
   res.json(filas[0]);
 });
 
+const { auth } = require('./middlewares/auth');
+
+app.use('/api/auth', require('./rutas/auth.rutas'));
+app.use('/api/usuarios', require('./rutas/usuarios.rutas'));
 app.use('/api/tipos-habitacion', require('./rutas/tipos-habitacion.rutas'));
 app.use('/api/habitaciones', require('./rutas/habitaciones.rutas'));
 app.use('/api/huespedes', require('./rutas/huespedes.rutas'));

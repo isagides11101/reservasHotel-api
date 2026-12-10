@@ -53,7 +53,6 @@ async function actualizar(req, res) {
 }
 
 async function eliminar(req, res) {
-  // Un huésped con reservaciones no se puede borrar: el manejador responde 409
   const [r] = await pool.query('DELETE FROM huespedes WHERE id = ?', [req.params.id]);
   if (r.affectedRows === 0) throw new ErrorApp(404, 'NO_ENCONTRADO', 'Huésped no encontrado');
   res.status(204).end();
