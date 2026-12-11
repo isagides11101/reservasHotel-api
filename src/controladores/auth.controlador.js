@@ -3,8 +3,6 @@ const jwt = require('jsonwebtoken');
 const pool = require('../db');
 const { ErrorApp } = require('../middlewares/errores');
 
-// Se compara contra un hash falso cuando el correo no existe,
-// para que la respuesta tarde lo mismo y no revele qué correos están registrados
 const HASH_FALSO = bcrypt.hashSync('contrasena-falsa', 10);
 
 async function login(req, res) {
@@ -17,7 +15,7 @@ async function login(req, res) {
 
   const coincide = await bcrypt.compare(password, usuario ? usuario.password_hash : HASH_FALSO);
   if (!usuario || !coincide) {
-    // Mismo mensaje para correo inexistente y contraseña incorrecta
+  
     throw new ErrorApp(401, 'CREDENCIALES_INVALIDAS', 'Correo o contraseña incorrectos');
   }
 
@@ -33,7 +31,7 @@ async function login(req, res) {
   });
 }
 
-// Devuelve el usuario dueño del token
+
 function perfil(req, res) {
   res.json(req.usuario);
 }

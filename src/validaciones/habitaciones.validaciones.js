@@ -22,7 +22,6 @@ const cuerpo = [
     .isIn(ESTADOS).withMessage(`El estado debe ser: ${ESTADOS.join(', ')}`),
 ];
 
-// Para PATCH /:id/estado: aquí el estado es obligatorio
 const estado = [
   body('estado')
     .isIn(ESTADOS).withMessage(`El estado debe ser: ${ESTADOS.join(', ')}`),

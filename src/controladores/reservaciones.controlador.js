@@ -4,7 +4,6 @@ const { paginar, respuesta } = require('../utils/paginacion');
 
 const redondear = (n) => Math.round(n * 100) / 100;
 
-// Reservación con el nombre del huésped y sus habitaciones
 async function obtenerCompleta(id) {
   const [filas] = await pool.query(
     `SELECT r.*, CONCAT(hu.nombre, ' ', hu.apellido) AS huesped, hu.dni AS huesped_dni
@@ -55,6 +54,7 @@ async function obtener(req, res) {
 async function crear(req, res) {
   const { huesped_id, fecha_entrada, fecha_salida } = req.body;
   const usuario_id = req.usuario.id;
+  const ids = [...new Set(req.body.habitaciones)];
 
   const [huesped] = await pool.query('SELECT id FROM huespedes WHERE id = ?', [huesped_id]);
   if (huesped.length === 0) throw new ErrorApp(404, 'NO_ENCONTRADO', 'Huésped no encontrado');

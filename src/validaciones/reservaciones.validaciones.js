@@ -11,10 +11,6 @@ const cuerpo = [
   body('huesped_id')
     .isInt({ min: 1 }).withMessage('huesped_id debe ser un entero positivo')
     .toInt(),
-  // Temporal: cuando exista el login, el usuario saldrá de la sesión y no del body
-  body('usuario_id')
-    .isInt({ min: 1 }).withMessage('usuario_id debe ser un entero positivo')
-    .toInt(),
   body('fecha_entrada')
     .isDate(FECHA).withMessage('fecha_entrada debe tener el formato AAAA-MM-DD'),
   body('fecha_salida')
@@ -43,4 +39,12 @@ const listar = [
     .withMessage('fecha_hasta no puede ser anterior a fecha_desde'),
 ];
 
-module.exports = { id, cuerpo, listar };
+
+const Eliminar = [
+  param('id')
+    .isInt({ min: 1 })
+    .withMessage('El ID de la reservación debe ser un número entero positivo'),
+];
+
+
+module.exports = { id, cuerpo, listar, Eliminar };

@@ -15,7 +15,7 @@ async function listar(req, res) {
 
   const [[{ total }]] = await pool.query(
     `SELECT COUNT(*) AS total FROM usuarios ${condicion}`, valores);
-  // Nunca se selecciona password_hash
+
   const [datos] = await pool.query(
     `SELECT id, nombre, correo, rol, activo, created_at
      FROM usuarios ${condicion} ORDER BY nombre LIMIT ? OFFSET ?`,
@@ -27,7 +27,6 @@ async function listar(req, res) {
 async function crear(req, res) {
   const { nombre, correo, password, rol = 'operador' } = req.body;
   const hash = await bcrypt.hash(password, 10);
-  // Correo repetido: ER_DUP_ENTRY, el manejador responde 409
   const [r] = await pool.query(
     'INSERT INTO usuarios (nombre, correo, password_hash, rol) VALUES (?, ?, ?, ?)',
     [nombre, correo, hash, rol]);

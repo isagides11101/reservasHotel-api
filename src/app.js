@@ -20,11 +20,11 @@ const { auth } = require('./middlewares/auth');
 
 app.use('/api/auth', require('./rutas/auth.rutas'));
 app.use('/api/usuarios', require('./rutas/usuarios.rutas'));
-app.use('/api/tipos-habitacion', require('./rutas/tipos-habitacion.rutas'));
-app.use('/api/habitaciones', require('./rutas/habitaciones.rutas'));
-app.use('/api/huespedes', require('./rutas/huespedes.rutas'));
-app.use('/api/reservaciones', require('./rutas/reservaciones.rutas'));
-
+app.use('/api/tipos-habitacion', auth, require('./rutas/tipos-habitacion.rutas'));
+app.use('/api/habitaciones', auth, require('./rutas/habitaciones.rutas'));
+app.use('/api/huespedes', auth, require('./rutas/huespedes.rutas'));
+app.use('/api/reservaciones', auth, require('./rutas/reservaciones.rutas'));
+app.use('/api/reportes', auth, require('./rutas/reportes.rutas'));
 app.use(noEncontrado);
 app.use(manejadorErrores);
 

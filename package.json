@@ -1,8 +1,8 @@
 {
   "name": "reservashotel-api",
   "version": "1.0.0",
-  "description": "Proyecto para la gestion de Rservas de un Hotel",
-  "main": "app.js",
+  "description": "Proyecto para la gestion de Reservas de un Hotel",
+  "main": "src/server.js",
   "scripts": {
     "start": "node src/server.js",
     "dev": "node --watch src/server.js",

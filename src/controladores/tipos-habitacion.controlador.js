@@ -5,7 +5,7 @@ const { paginar, respuesta } = require('../utils/paginacion');
 async function listar(req, res) {
   const { pagina, limite, offset } = paginar(req.query);
 
-  // El WHERE se arma con texto fijo; los valores siempre van aparte con ?
+
   const where = [];
   const valores = [];
   if (req.query.nombre) { where.push('nombre LIKE ?'); valores.push(`%${req.query.nombre}%`); }
